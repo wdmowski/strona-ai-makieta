@@ -368,7 +368,8 @@ function gen(){pick={};Object.entries(OPT[mode]).forEach(([k])=>pick[k]=0);
  $('#howT').textContent=mode==='wideo'?'Film w trzech krokach':'Obraz w trzech krokach';back();opts()}
 function cost(){const m=MODELS[mode][$('#model').value||0][2],o=OPT[mode],n=parseInt(Object.values(o)[0][Object.values(pick)[0]]);const q=o.Jakość[pick.Jakość];return Math.round(m*n*({'720p':.6,'1K':.7,'4K':2}[q]||1))}
 function opts(){$('#opts').innerHTML=Object.entries(OPT[mode]).map(([k,v])=>`<button type="button" data-opt="${k}"><span>${k}</span>${v[pick[k]]}</button>`).join('');label()}
-function label(){$('#go').textContent=busy?'Generuję…':`Generuj za ${cost()} kredytów`}
+function ile(n){const d=n%10,h=n%100;return n+(n===1?" kredyt":d>1&&d<5&&(h<12||h>14)?" kredyty":" kredytów")}
+function label(){$('#go').textContent=busy?'Generuję…':`Generuj za ${ile(cost())}`}
 function back(){busy=0;clearInterval(gen.t);$('#how').hidden=false;$('#result').hidden=true;label();redraw()}
 function run(){if(busy)return;busy=1;label();$('#how').hidden=true;$('#result').hidden=false;const r=OPT[mode].Format[pick.Format].split(':');
  const f=$('#frame');f.style.aspectRatio=r.join('/');f.style.width=r[0]<r[1]?'auto':'';f.style.height=r[0]<r[1]?'560px':'';if(r[0]===r[1])f.style.width='min(100%,560px)';
